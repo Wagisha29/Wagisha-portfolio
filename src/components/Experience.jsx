@@ -12,11 +12,14 @@ const experiences = [
     teaser:
       "Building AI-powered security tools — Aurora Assistant, MCP integrations, and Zoom RTMS.",
     highlights: [
-      "Building Aurora Security Assistant, a conversational AI that helps customers resolve security queries and issues.",
+      "Building Aurora Security Assistant, an AI-powered conversational experience enabling customers to interact with security workflows through intelligent AI agents.",
+      "Architected end-to-end AG-UI protocol integration across frontend and backend using CopilotKit, establishing real-time, bidirectional communication between AI agents and the UI.",
+      "Contributed to building Deep Agents on top of the AG-UI protocol, delivering full-stack enhancements for agent-driven workflows and richer interactive experiences.",
+      "Developing Human-in-the-Loop (HITL) capabilities, enabling users to inspect, approve, and intervene directly within live agent execution workflows.",
       "Integrated MCP Apps to enable secure, cross-platform communication between internal AI systems.",
-      "Developing Zoom RTMS integration secured with Okta authentication and real-time WebSocket communication.",
+      "Developing Zoom RTMS integration secured with Okta authentication and WebSockets to enable real-time communication capabilities."
     ],
-    tech: "Python, React, TypeScript, Material UI, REST APIs, WebSocket, Okta, MCP",
+    tech: "Python, React, TypeScript, WebSocket, Okta, MCP, CopilotKit, AG-UI, Human-in-the-Loop (HITL)",
   },
   {
     company: "Observe.AI",

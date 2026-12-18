@@ -8,7 +8,7 @@ const coreStack = [
   "TypeScript",
   "Next.js",
   "Tailwind CSS",
-  "LLM Integration",
+  "Agentic AI",
 ];
 
 function Hero() {

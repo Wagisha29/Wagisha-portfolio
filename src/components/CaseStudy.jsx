@@ -51,19 +51,22 @@ const caseStudyData = {
     problemStatement:
       "Most personal finance tools either overwhelm users with raw transaction lists or fail to turn spending data into actionable insights. The challenge was to build a dashboard that makes daily tracking effortless while surfacing clear trends, category breakdowns, and AI-driven recommendations users can act on.",
     overview:
-      "SpendWise is a modern personal finance tracking dashboard and AI financial copilot. Users track daily transactions, monitor income versus expenses, and visualize spending habits across customizable categories using clean data visualizations. It features seamless Google Authentication, interactive monthly analytics, and WiseBot — an integrated AI copilot for end-of-month budget audits and actionable financial recommendations.",
+      "SpendWise is a modern personal finance tracking dashboard and AI financial copilot. Users track daily transactions, monitor income versus expenses, and visualize spending habits across customizable categories using clean data visualizations. It features seamless Google Authentication, interactive monthly analytics, an adaptable light/dark theme system, and WiseBot — an integrated AI copilot for end-of-month budget audits and actionable financial recommendations.",
     images: [
       "/project-images/spendWise1.jpg",
       "/project-images/spendWise2.jpg",
       "/project-images/spendWise3.jpg",
       "/project-images/spendWise4.jpg",
     ],
+    applicationInterfaceCaption:
+      "Dashboard and WiseBot in light and dark modes — consistent design tokens, readable charts, and accessible contrast across themes.",
     goals: [
       "Provide one-click Google Sign-In with isolated, secure user workspaces",
       "Surface key financial KPIs — monthly income, expenses, and net savings rate",
       "Enable quick income and expense entry with categorized, date-stamped records",
       "Deliver rich analytics: 12-month trends, category shifts, and breakdown charts",
       "Integrate an AI copilot for automated summaries and natural language financial queries",
+      "Support both light and dark viewing modes without sacrificing visual consistency, readability, or accessibility",
     ],
     constraints: [
       "Real-time chart rendering must stay responsive as transaction volume grows",
@@ -74,34 +77,59 @@ const caseStudyData = {
       "Top KPI metric cards with net savings rate and balance badges",
       "Income vs. expense 12-month bar chart and multi-color stacked category chart",
       "Donut chart with real-time percentage badges and average daily spend metrics",
+      "Full light/dark theme toggle with system-preference detection, persistent user choice, and cross-tab sync",
       "WiseBot AI copilot for end-of-month audits and savings suggestions",
       "Recent activity feed with search, category tags, and inline deletion",
+    ],
+    techGroups: [
+      {
+        label: "Frontend",
+        items: ["React", "Vite", "Tailwind CSS", "Recharts", "next-themes"],
+      },
+      {
+        label: "Backend & Auth",
+        items: ["Supabase", "Google OAuth 2.0", "Supabase Edge Functions"],
+      },
+      {
+        label: "AI & Intelligence",
+        items: ["LLM API (Gemini / OpenAI)"],
+      },
+      {
+        label: "Hosting",
+        items: ["Vercel"],
+      },
     ],
     tech: [
       "React",
       "Vite",
       "Tailwind CSS",
       "Recharts",
+      "next-themes",
       "Supabase",
       "Google OAuth 2.0",
+      "Supabase Edge Functions",
       "LLM API (Gemini / OpenAI)",
       "Vercel",
-      "Supabase Edge Functions",
     ],
     challenges: [
       "Designing glassmorphism tooltips and multi-chart layouts that remain readable on all screen sizes",
+      "Retrofitting a cohesive dark theme across a mature component library that had ~30 components with inline hex colors baked into Tailwind utility classes, without requiring a massive manual rewrite",
+      "Getting Recharts' SVG-rendered axes, grid lines, and tooltips to re-theme dynamically, since SVG chart colors rely on plain style/attribute values rather than standard Tailwind utility classes",
       "Aggregating transaction data efficiently for both real-time dashboard metrics and AI payloads",
       "Passing structured monthly JSON to an LLM while keeping response latency low",
       "Ensuring strict per-user data tenancy across auth, storage, and AI query scopes",
     ],
     solutions: [
       "Built reusable Recharts components — donut, stacked bar, and trend charts — with custom glassmorphism tooltips",
-      "Used Supabase with Google OAuth 2.0 for auth and row-level security to isolate user workspaces",
+      "Replaced scattered inline hex values with a centralized set of CSS custom-property tokens (text, border, surface, accent) defined once for light and dark themes, allowing the entire application to re-theme from a single source",
+      "Adopted next-themes for flash-free theme application, OS-preference detection, and persistent choices across sessions, paired with Tailwind v4's @custom-variant dark for class-based toggling",
+      "Leveraged native browser CSS variable resolution inside SVG presentation attributes (fill, stroke), enabling Recharts components to theme dynamically via var(--tx-muted) values without needing complex chart-level theme state logic",
+      "Used Supabase with Google OAuth 2.0 for authentication and Row-Level Security (RLS) to isolate user workspaces",
       "Computed smart metrics (average daily spend, top category impact) client-side from live transaction state",
       "Fed aggregated monthly summaries to the LLM API via Supabase Edge Functions for context-aware WiseBot responses",
     ],
     results:
-      "SpendWise delivers a polished financial dashboard where users can sign in with Google, log transactions in seconds, and immediately see income-versus-expense trends and category breakdowns. WiseBot generates end-of-month budget audits with actionable savings suggestions based on discretionary versus fixed expense ratios, and supports natural language queries for custom date ranges and category spending.",
+      "SpendWise delivers a polished financial dashboard where users can sign in with Google, log transactions in seconds, and immediately see income-versus-expense trends and category breakdowns. The application features a fully responsive light and dark theme system so the dashboard stays comfortable to read in any lighting without compromising design precision. Additionally, WiseBot generates end-of-month budget audits with actionable savings suggestions based on discretionary versus fixed expense ratios, while supporting natural language queries for custom date ranges and category spending.",
   },
 };
 
@@ -152,16 +180,21 @@ export default function CaseStudy() {
             <h2 className="text-xl font-semibold mb-4 text-slate-200">
               Application Interface
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {caseStudy.applicationInterfaceCaption && (
+              <p className="mb-4 text-sm leading-relaxed text-slate-400">
+                {caseStudy.applicationInterfaceCaption}
+              </p>
+            )}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {caseStudy.images.map((image, idx) => (
                 <div
                   key={idx}
-                  className="relative rounded-lg overflow-hidden border border-slate-800 bg-slate-900/60 hover:border-cyan-400/60 transition-colors group"
+                  className="relative overflow-hidden rounded-lg border border-slate-800 bg-slate-900/60 transition-colors group hover:border-cyan-400/60"
                 >
                   <img
                     src={image}
                     alt={`${caseStudy.name} interface ${idx + 1}`}
-                    className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
                     onError={(e) => {
                       e.target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect fill='%231e293b' width='400' height='300'/%3E%3Ctext fill='%23647593' font-family='sans-serif' font-size='14' x='50%25' y='50%25' text-anchor='middle' dy='.3em'%3EImage Coming Soon%3C/text%3E%3C/svg%3E";
                     }}
@@ -180,16 +213,38 @@ export default function CaseStudy() {
           <h2 className="text-xl font-semibold mb-3 text-slate-200">
             Technology Stack
           </h2>
-          <div className="flex flex-wrap gap-2">
-            {caseStudy.tech.map((tech) => (
-              <span
-                key={tech}
-                className="rounded-full bg-slate-800 px-4 py-2 text-sm text-cyan-400"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
+          {caseStudy.techGroups ? (
+            <div className="space-y-4">
+              {caseStudy.techGroups.map((group) => (
+                <div key={group.label}>
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    {group.label}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-full bg-slate-800 px-4 py-2 text-sm text-cyan-400"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="flex flex-wrap gap-2">
+              {caseStudy.tech.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-full bg-slate-800 px-4 py-2 text-sm text-cyan-400"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          )}
         </section>
 
         <ListSection title="Challenges" items={caseStudy.challenges} />
